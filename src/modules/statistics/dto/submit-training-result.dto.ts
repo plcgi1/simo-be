@@ -29,6 +29,10 @@ class PracticeResultDto {
   antisaccade?: any;
 
   @IsOptional()
+  @IsObject()
+  reactionTime?: any;
+
+  @IsOptional()
   @IsString()
   breathingSlug?: string;
 

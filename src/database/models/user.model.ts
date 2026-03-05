@@ -1,4 +1,5 @@
-import { Column, DataType, Model, Table, HasMany } from "sequelize-typescript";
+import { Column, DataType, Model, Table, HasMany, HasOne } from "sequelize-typescript";
+import { UserStreak } from "./user-streak.model";
 
 export enum EUserStatus {
   free = 'free',
@@ -42,4 +43,6 @@ export class User extends Model {
   @Column({ type: DataType.STRING, defaultValue: EUserStatus.free })
   status: EUserStatus;
 
+  @HasOne(() => UserStreak)
+  streak: UserStreak;
 }

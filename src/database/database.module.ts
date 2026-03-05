@@ -6,6 +6,7 @@ import { Practice } from "./models/practice.model";
 import { Training } from "./models/training.model";
 import { TrainingSession } from "./models/training-session.model";
 import { PracticeResult } from "./models/practice-result.model";
+import { UserStreak } from "./models/user-streak.model";
 
 @Module({
   imports: [
@@ -14,7 +15,7 @@ import { PracticeResult } from "./models/practice-result.model";
       inject: [ConfigService],
       useFactory: (config: ConfigService) => {
         return {
-          models: [User, Practice, Training, TrainingSession, PracticeResult],
+          models: [User, Practice, Training, TrainingSession, PracticeResult, UserStreak],
           dialect: "postgres",
           // Используем Transaction Connection String из Supabase (порт 6543)
           uri: config.get<string>("DATABASE_URI"),

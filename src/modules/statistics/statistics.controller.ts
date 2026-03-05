@@ -12,6 +12,7 @@ import { GetUser } from "../../common/decorators/user.decorator";
 import { StatisticsService } from "./statistics.service";
 import { SubmitTrainingResultDto } from "./dto/submit-training-result.dto";
 import { SimonHistoryQueryDto } from "./dto/simon-history-query.dto";
+import { GetSummaryDto } from "./dto/get-summary.dto";
 
 @ApiTags("statistics")
 @Controller("statistics")
@@ -37,5 +38,15 @@ export class StatisticsController {
     @Query() query: SimonHistoryQueryDto,
   ) {
     return this.statisticsService.getSimonHistory(userId, query.limit);
+  }
+
+  @ApiOperation({ summary: "Сводная статистика пользователя" })
+  @ApiResponse({ status: 200, description: "Сводка: сессии, прогресс, стрик, уровень" })
+  @Get("summary")
+  async getSummary(
+    @GetUser("id") userId: string,
+    @Query() query: GetSummaryDto,
+  ) {
+    return this.statisticsService.getSummary(userId, query.weeks);
   }
 }
